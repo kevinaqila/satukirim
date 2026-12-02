@@ -38,10 +38,10 @@ export const quickRoutes = [
     { from: 'Surabaya', to: 'Denpasar' },
 ];
 
-export const quickRouteMap: Record<string, { fromId: string; toId: string; fromName: string; toName: string }> = {
-    'Jakarta-Surabaya': { fromId: 'IDnp10110', toId: 'IDnp60281', fromName: 'Gambir, Jakarta Pusat', toName: 'Gubeng, Surabaya' },
-    'Bandung-Yogyakarta': { fromId: 'IDnp40111', toId: 'IDnp55271', fromName: 'Coblong, Kota Bandung', toName: 'Kraton, Kota Yogyakarta' },
-    'Surabaya-Denpasar': { fromId: 'IDnp60281', toId: 'IDnp80232', fromName: 'Gubeng, Surabaya', toName: 'Denpasar Barat, Kota Denpasar' },
+export const quickRouteMap: Record<string, { fromName: string; toName: string }> = {
+    'Jakarta-Surabaya': { fromName: 'Gambir, Jakarta Pusat (10110)', toName: 'Gubeng, Surabaya (60281)' },
+    'Bandung-Yogyakarta': { fromName: 'Coblong, Kota Bandung (40132)', toName: 'Kraton, Kota Yogyakarta (55131)' },
+    'Surabaya-Denpasar': { fromName: 'Gubeng, Surabaya (60281)', toName: 'Denpasar Barat, Kota Denpasar (80119)' },
 };
 
 export const features = [

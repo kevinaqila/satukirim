@@ -40,10 +40,10 @@ interface CourierRateItem {
 const tab = ref<WidgetTab>('ongkir');
 const showDemo = ref(false);
 
-const originInput = ref('Gambir, Jakarta Pusat');
-const originAreaId = ref('IDnp10110');
-const destinationInput = ref('Gubeng, Surabaya');
-const destinationAreaId = ref('IDnp60281');
+const originInput = ref('Gambir, Jakarta Pusat (10110)');
+const originAreaId = ref('');
+const destinationInput = ref('Gubeng, Surabaya (60281)');
+const destinationAreaId = ref('');
 const weightInput = ref('');
 const lengthInput = ref('');
 const widthInput = ref('');
@@ -361,17 +361,32 @@ function selectQuickRoute(from: string, to: string): void {
     const mapped = quickRouteMap[key];
     if (mapped) {
         originInput.value = mapped.fromName;
-        originAreaId.value = mapped.fromId;
+        originAreaId.value = '';
         destinationInput.value = mapped.toName;
-        destinationAreaId.value = mapped.toId;
+        destinationAreaId.value = '';
     } else {
         originInput.value = from;
+        originAreaId.value = '';
         destinationInput.value = to;
+        destinationAreaId.value = '';
     }
     if (!weightInput.value) {
         weightInput.value = '1';
     }
     submitWidget();
+}
+
+function extractAreaLookupQuery(input: string): string {
+    const postalMatch = input.match(/\b(\d{5})\b/);
+    return postalMatch ? postalMatch[1] : input.trim();
+}
+
+function formatEta(eta: string): string {
+    return eta
+        .replace(/\s*-\s*/g, '–')
+        .replace(/\bdays?\b/gi, 'hari')
+        .replace(/\bhours?\b/gi, 'jam')
+        .trim();
 }
 
 async function submitWidget(): Promise<void> {
@@ -388,7 +403,8 @@ async function submitWidget(): Promise<void> {
             let dId = destinationAreaId.value;
 
             if (!oId && originInput.value.trim().length >= 2) {
-                const res = await fetch(`/api/public/areas?q=${encodeURIComponent(originInput.value.trim())}`);
+                const lookup = extractAreaLookupQuery(originInput.value);
+                const res = await fetch(`/api/public/areas?q=${encodeURIComponent(lookup)}`);
                 const data = await res.json();
                 if (data.areas?.[0]?.id) {
                     oId = data.areas[0].id;
@@ -397,7 +413,8 @@ async function submitWidget(): Promise<void> {
             }
 
             if (!dId && destinationInput.value.trim().length >= 2) {
-                const res = await fetch(`/api/public/areas?q=${encodeURIComponent(destinationInput.value.trim())}`);
+                const lookup = extractAreaLookupQuery(destinationInput.value);
+                const res = await fetch(`/api/public/areas?q=${encodeURIComponent(lookup)}`);
                 const data = await res.json();
                 if (data.areas?.[0]?.id) {
                     dId = data.areas[0].id;
@@ -770,7 +787,7 @@ async function submitWidget(): Promise<void> {
                                     </div>
                                     <small>
                                         <Clock class="icon-inline" />
-                                        <span>Estimasi tiba: {{ rate.eta }} — Pickup resmi kurir</span>
+                                        <span>Estimasi {{ formatEta(rate.eta) }} — Pickup kurir</span>
                                     </small>
                                 </div>
                                 <div class="result-price">
