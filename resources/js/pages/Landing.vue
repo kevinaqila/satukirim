@@ -4,9 +4,11 @@ import {
     ArrowRight,
     Check,
     CheckCircle2,
+    CreditCard,
     Menu,
     Plus,
     Printer,
+    Search,
     Sparkles,
     Star,
     Truck,
@@ -168,34 +170,34 @@ function scrollToSection(sectionId: string, event?: Event): void {
 
         <LandingVisualShowcase />
 
-        <section class="section story-showcase">
+        <section id="cara-kerja" class="section story-showcase">
             <div class="container showcase-grid">
                 <div v-reveal class="showcase-content">
-                    <p class="eyebrow">Solusi Nyata Pengiriman</p>
-                    <h2 class="title">Fokus jualan produkmu, <em>biar kami yang urus kirimnya.</em></h2>
+                    <p class="eyebrow">Cara Kerja</p>
+                    <h2 class="title">Dari cek ongkir sampai paket dijemput, <em>cukup 3 langkah.</em></h2>
                     <p class="lead">
-                        Dari cetak resi hingga paket sampai, semua alur pengiriman tokomu tertata rapi.
+                        Alur pengiriman ringkas tanpa antre di gerai ekspedisi, cocok untuk operasional harian tokomu.
                     </p>
                     <div class="benefit-points">
                         <div class="benefit-item">
-                            <span class="benefit-icon"><CheckCircle2 class="icon" /></span>
+                            <span class="benefit-icon"><Search class="icon" /></span>
                             <div>
-                                <h4>Efisiensi Waktu Operasional</h4>
-                                <p>Cetak label dan jadwalkan pickup kurir jauh lebih cepat tanpa catat manual.</p>
+                                <h4>Cek Ongkir &amp; Pilih Kurir</h4>
+                                <p>Masukkan alamat asal, tujuan, serta berat barang untuk membandingkan tarif 8 ekspedisi resmi secara transparan.</p>
                             </div>
                         </div>
                         <div class="benefit-item">
-                            <span class="benefit-icon"><CheckCircle2 class="icon" /></span>
+                            <span class="benefit-icon"><CreditCard class="icon" /></span>
                             <div>
-                                <h4>Gratis Jemput Tanpa Minimum Paket</h4>
-                                <p>Kirim 1 paket pun kurir tetap datang menjemput langsung ke alamat tokomu.</p>
+                                <h4>Bayar QRIS/VA atau Pilih COD</h4>
+                                <p>Lunasi ongkir instan lewat Xendit atau aktifkan COD agar dana otomatis masuk ke Dompet Saya saat paket diterima.</p>
                             </div>
                         </div>
                         <div class="benefit-item">
-                            <span class="benefit-icon"><CheckCircle2 class="icon" /></span>
+                            <span class="benefit-icon"><Printer class="icon" /></span>
                             <div>
-                                <h4>Bebas Potongan Komisi Penjualan</h4>
-                                <p>Laba jualan utuh tanpa komisi persen marketplace, hanya biaya sistem flat Rp 1.000/paket.</p>
+                                <h4>Cetak Label A6 &amp; Kurir Jemput</h4>
+                                <p>Cetak resi thermal berbarcode satuan maupun massal, lalu tunggu kurir menjemput paket langsung ke alamat toko.</p>
                             </div>
                         </div>
                     </div>
@@ -304,41 +306,11 @@ function scrollToSection(sectionId: string, event?: Event): void {
             <div class="container">
                 <div v-reveal class="head-split">
                     <div class="head-split-left">
-                        <p class="eyebrow">Ulasan Pengguna</p>
-                        <h2 class="title">Dibuat dari keresahan pedagang, <em>disukai oleh ribuan paket.</em></h2>
+                        <p class="eyebrow">Cerita UMKM</p>
+                        <h2 class="title">Dibuat dari keresahan pedagang, <em>dirancang untuk paket harianmu.</em></h2>
                     </div>
                     <div class="head-split-right">
-                        <p class="lead">Inilah pengalaman teman-teman UMKM dan online seller yang memangkas kerumitan packing dan kelola resi pengiriman setiap hari.</p>
-                        <div class="testi-trust-card">
-                            <div class="trust-card-avatars">
-                                <img
-                                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
-                                    alt="Seller UMKM"
-                                    class="mini-avatar"
-                                    loading="lazy"
-                                />
-                                <img
-                                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80"
-                                    alt="Seller UMKM"
-                                    class="mini-avatar"
-                                    loading="lazy"
-                                />
-                                <img
-                                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80"
-                                    alt="Seller UMKM"
-                                    class="mini-avatar"
-                                    loading="lazy"
-                                />
-                                <span class="mini-avatar-badge">+1.2k</span>
-                            </div>
-                            <div class="trust-card-info">
-                                <div class="stars-row">
-                                    <Star v-for="s in 5" :key="s" class="star-icon mini" />
-                                    <strong class="rating-score">4.9 / 5.0</strong>
-                                </div>
-                                <span class="rating-sub">Kepuasan 1.200+ seller aktif di seluruh Indonesia</span>
-                            </div>
-                        </div>
+                        <p class="lead">Gambaran bagaimana alur SatuKirim membantu pedagang online memangkas kerumitan packing, cetak resi, dan pemantauan kurir setiap hari.</p>
                     </div>
                 </div>
 
@@ -443,7 +415,7 @@ function scrollToSection(sectionId: string, event?: Event): void {
                                 </div>
                                 <div class="chip-content">
                                     <strong>Resi Resmi Terbit</strong>
-                                    <small>Pantau real-time via webhook</small>
+                                    <small>Status terupdate otomatis</small>
                                 </div>
                             </div>
                         </div>

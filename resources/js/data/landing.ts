@@ -49,7 +49,7 @@ export const features = [
     { icon: CreditCard, title: 'Bayar Instan via Xendit', text: 'Lunasi ongkir Non-COD pakai QRIS atau Virtual Account tanpa top-up.' },
     { icon: Wallet, title: 'COD & Tarik Saldo', text: 'Terima bayar di tempat (COD) lalu cairkan dana ke rekening bank.' },
     { icon: Printer, title: 'Label Thermal A6 & Massal', text: 'Cetak resi 100×150 mm berbarcode secara satuan maupun Bulk Print.' },
-    { icon: Store, title: 'Multi-Toko & Webhook', text: 'Simpan banyak lokasi jemput dan pantau status resi via webhook Biteship.' },
+    { icon: Store, title: 'Multi-Toko & Notif WA', text: 'Simpan banyak lokasi jemput dan kirim update status resi otomatis ke WhatsApp pembeli.' },
     { icon: Smartphone, title: 'Ekspor Excel & PWA', text: 'Unduh laporan transaksi ke Excel dan pasang aplikasi ringan di HP.' },
 ];
 
@@ -59,8 +59,8 @@ export const comparisons = [
         good: 'Bandingkan 8 ekspedisi resmi berdampingan dalam satu layar',
     },
     {
-        bad: 'Catat manual nama pembeli dan bolak-balik cari kontak WA',
-        good: 'Cetak label A6 satuan/massal & chat pembeli via WA dalam 1 klik',
+        bad: 'Salin nomor resi manual ke WA dan sering ditanya pembeli soal posisi paket',
+        good: 'Cetak label A6 satuan/massal & notifikasi resi otomatis terkirim ke WA pembeli',
     },
     {
         bad: 'Repot antre di gerai drop-point sore-sore setelah packing',
@@ -77,7 +77,7 @@ export const testimonials = [
         name: 'Rani Pratiwi',
         role: 'Owner Rania Hijab Store, Bandung',
         avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
-        quote: 'Dulu tiap sore habis waktu berjam-jam cuma buat salin nomor resi ke WhatsApp pembeli satu-satu. Pakai SatuKirim tinggal klik tombol WA, pembeli langsung bisa cek riwayat pengirimannya sendiri.',
+        quote: 'Dulu tiap sore habis waktu berjam-jam cuma buat salin nomor resi ke WhatsApp pembeli satu-satu. Pakai SatuKirim, resi dan tautan riwayat pengiriman langsung terkirim otomatis ke WhatsApp pembeli begitu paket diproses.',
         courierPref: 'SiCepat & J&T',
         rating: 5,
     },
@@ -109,7 +109,7 @@ export const faqs = [
     { q: 'Apakah SatuKirim sebuah marketplace?', a: 'Bukan. SatuKirim adalah aggregator logistik bagi toko mandiri untuk cek ongkir, terbit resi, pesan kurir jemput, dan pantau riwayat pengiriman.' },
     { q: 'Berapa biaya penggunaan SatuKirim?', a: 'Gratis tanpa langganan bulanan atau komisi produk. Hanya dikenakan biaya layanan flat Rp 1.000 per pengiriman berhasil.' },
     { q: 'Bagaimana cara bayar ongkos kirim?', a: 'Bisa bayar Non-COD instan lewat QRIS & Virtual Account via Xendit, atau pilih COD di mana dana masuk ke Dompet Saya setelah paket sampai.' },
-    { q: 'Bagaimana cara mencairkan saldo COD?', a: 'Setelah paket COD berstatus delivered, dana masuk ke Saldo Siap Tarik dan bisa langsung dicairkan ke rekening bank Anda.' },
+    { q: 'Bagaimana cara mencairkan saldo COD?', a: 'Setelah paket COD berstatus Paket Diterima, dana masuk ke Saldo Siap Tarik dan bisa langsung dicairkan ke rekening bank Anda.' },
     { q: 'Apakah pembeli wajib daftar akun untuk cek riwayat pengiriman?', a: 'Tidak perlu. Pembeli cukup masukkan nomor resi dan kurir pada tab Riwayat Pengiriman di halaman utama SatuKirim.' },
     { q: 'Apakah kurir benar-benar jemput ke toko?', a: 'Ya. Setelah order dibuat, jadwal pickup otomatis diteruskan ke kurir pilihan Anda tanpa syarat minimal jumlah paket.' },
     { q: 'Apakah bisa dipasang di HP tanpa Play Store?', a: 'Bisa. SatuKirim mendukung PWA—buka lewat browser HP lalu pilih "Tambahkan ke Layar Utama".' },

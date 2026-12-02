@@ -17,10 +17,10 @@ import { vReveal } from '@/data/landing';
                     <div class="card-top-info">
                         <div class="card-feature-pill green">
                             <span class="dot-status green"></span>
-                            <span>Integrasi Chat Pembeli</span>
+                            <span>Notifikasi WhatsApp Otomatis</span>
                         </div>
-                        <h3 class="card-feature-title">Hubungi Pembeli ke WhatsApp 1-Klik</h3>
-                        <p class="card-feature-sub">Buka chat WhatsApp pembeli dari halaman detail pengiriman untuk mengirim resi secara praktis.</p>
+                        <h3 class="card-feature-title">Kirim Resi &amp; Update Status ke WA</h3>
+                        <p class="card-feature-sub">Pembeli langsung menerima nomor resi dan tautan riwayat pengiriman lewat WhatsApp saat paket diproses, tanpa kirim manual.</p>
                     </div>
 
                     <div class="mockup-frame wa-phone-frame">
@@ -154,9 +154,9 @@ import { vReveal } from '@/data/landing';
                     <div class="card-top-info">
                         <div class="card-feature-pill wine">
                             <span class="dot-status pulse-dot"></span>
-                            <span>Real-Time Webhook</span>
+                            <span>Update Status Otomatis</span>
                         </div>
-                        <h3 class="card-feature-title">Live Tracking Paket Terpadu</h3>
+                        <h3 class="card-feature-title">Riwayat Pengiriman Terpadu</h3>
                         <p class="card-feature-sub">Pantau status kiriman dari kurir jemput hingga paket diterima pembeli di satu layar.</p>
                     </div>
 
