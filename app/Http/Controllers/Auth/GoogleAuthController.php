@@ -118,7 +118,7 @@ class GoogleAuthController extends Controller
     protected function inactiveRedirect(): RedirectResponse
     {
         return redirect()->route('login')->withErrors([
-            'google' => 'Akun Anda sedang dinonaktifkan oleh Administrator.',
+            'google' => 'Akun Anda sedang dinonaktifkan.',
         ]);
     }
 }

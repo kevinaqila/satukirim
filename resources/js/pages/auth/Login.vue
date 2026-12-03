@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Form, Head, usePage } from '@inertiajs/vue3';
+import { AlertCircle } from '@lucide/vue';
 import { computed } from 'vue';
 import InputError from '@/components/InputError.vue';
 import PasswordInput from '@/components/PasswordInput.vue';
@@ -27,9 +28,20 @@ defineProps<{
 }>();
 
 const page = usePage();
-const googleAuthError = computed(() => {
-    const pageErrors = page.props.errors as Record<string, string> | undefined;
-    return pageErrors?.google;
+const pageErrors = computed(() => (page.props.errors as Record<string, string> | undefined) ?? {});
+
+const isDeactivatedEmailError = (emailError?: string): boolean => {
+    return Boolean(emailError && emailError.toLowerCase().includes('dinonaktifkan'));
+};
+
+const accountAlertError = computed(() => {
+    if (pageErrors.value.google) {
+        return pageErrors.value.google;
+    }
+    if (isDeactivatedEmailError(pageErrors.value.email)) {
+        return pageErrors.value.email;
+    }
+    return undefined;
 });
 </script>
 
@@ -41,6 +53,19 @@ const googleAuthError = computed(() => {
         class="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-center text-sm font-medium text-emerald-700"
     >
         {{ status }}
+    </div>
+
+    <div
+        v-if="accountAlertError"
+        class="mb-4 flex items-start gap-2.5 rounded-xl border border-rose-200/80 bg-rose-50/80 px-3.5 py-2.5 text-left text-xs sm:text-[13px] leading-relaxed text-rose-800"
+        role="alert"
+    >
+        <AlertCircle class="mt-0.5 size-4 shrink-0 text-rose-600" />
+        <p>
+            {{ accountAlertError }} Silakan hubungi
+            <a href="mailto:halo@satukirim.id" class="font-semibold underline underline-offset-2 hover:text-rose-950">halo@satukirim.id</a>
+            untuk informasi lebih lanjut.
+        </p>
     </div>
 
     <Form
@@ -62,7 +87,7 @@ const googleAuthError = computed(() => {
                     autocomplete="email"
                     placeholder="nama@toko.com"
                 />
-                <InputError :message="errors.email" />
+                <InputError :message="isDeactivatedEmailError(errors.email) ? undefined : errors.email" />
             </div>
 
             <div class="grid gap-1.5">
@@ -138,7 +163,6 @@ const googleAuthError = computed(() => {
             </svg>
             <span>Masuk dengan Google</span>
         </a>
-        <InputError :message="googleAuthError" class="text-center" />
 
         <div class="pt-2 text-center text-sm text-[#2C2C2C]/70">
             Belum punya akun?

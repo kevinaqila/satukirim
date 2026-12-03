@@ -120,7 +120,7 @@ class FortifyServiceProvider extends ServiceProvider
             if ($user && filled($user->password) && Hash::check($request->password, $user->password)) {
                 if (! $user->is_active) {
                     throw ValidationException::withMessages([
-                        Fortify::username() => ['Akun Anda sedang dinonaktifkan oleh Administrator.'],
+                        Fortify::username() => ['Akun Anda sedang dinonaktifkan.'],
                     ]);
                 }
 
