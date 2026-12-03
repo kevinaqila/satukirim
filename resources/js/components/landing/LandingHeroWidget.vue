@@ -815,17 +815,19 @@ async function submitWidget(): Promise<void> {
                                     {{ getShipmentStatus(trackResult.status).label }}
                                 </span>
                             </div>
-                            <div class="results-route-tag">
+                            <div class="results-route-tag track-courier-row">
                                 <span v-if="getCourierLogo(trackResult.courier?.company || courierInput)" class="courier-logo-pill small">
                                     <img :src="getCourierLogo(trackResult.courier?.company || courierInput)!" :alt="trackResult.courier?.name || courierInput" />
                                 </span>
                                 <Truck v-else class="icon-inline" />
-                                <div class="results-route-content">
-                                    <span class="results-route-text">{{ trackResult.courier?.name || selectedCourierOption.name }}</span>
-                                    <span class="results-route-weight">({{ trackResult.waybill_id || resiInput }})</span>
-                                    <span v-if="trackResult.estimated_delivery" class="track-eta-pill">
-                                        Estimasi {{ trackResult.estimated_delivery }}
-                                    </span>
+                                <div class="track-courier-info">
+                                    <span class="track-courier-name">{{ trackResult.courier?.name || selectedCourierOption.name }}</span>
+                                    <div class="track-courier-meta">
+                                        <span class="track-waybill-text">{{ trackResult.waybill_id || resiInput }}</span>
+                                        <span v-if="trackResult.estimated_delivery" class="track-eta-pill">
+                                            Estimasi {{ formatEta(trackResult.estimated_delivery) }}
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
                         </div>

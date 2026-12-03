@@ -922,6 +922,45 @@
         text-align: left;
     }
 
+    .landing .track-courier-row {
+        align-items: flex-start;
+        gap: 0.55rem;
+    }
+
+    .landing .track-courier-row .courier-logo-pill.small {
+        margin-top: 0.1rem;
+    }
+
+    .landing .track-courier-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.22rem;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .landing .track-courier-name {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--charcoal);
+        line-height: 1.3;
+    }
+
+    .landing .track-courier-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem 0.45rem;
+    }
+
+    .landing .track-waybill-text {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: rgba(44, 44, 44, 0.72);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.01em;
+    }
+
     .landing .track-route-line {
         display: flex;
         align-items: flex-start;
