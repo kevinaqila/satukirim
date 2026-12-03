@@ -297,10 +297,31 @@ class BiteshipService
             }
 
             $errorData = $response->json();
+            $rawError = strtolower((string) ($errorData['error'] ?? $errorData['message'] ?? ''));
+
+            Log::warning('Biteship trackWaybill failed', [
+                'status' => $response->status(),
+                'waybill' => $cleanWaybill,
+                'courier' => $cleanCourier,
+                'error' => $errorData['error'] ?? $errorData['message'] ?? null,
+            ]);
+
+            if ($response->status() === 429 || str_contains($rawError, 'rate limit')) {
+                $friendlyMessage = 'Permintaan cek resi terlalu banyak. Silakan coba beberapa saat lagi.';
+            } elseif (
+                in_array($response->status(), [400, 404], true)
+                || str_contains($rawError, 'not found')
+                || str_contains($rawError, 'invalid')
+                || str_contains($rawError, 'tidak ditemukan')
+            ) {
+                $friendlyMessage = 'Nomor resi tidak ditemukan. Pastikan nomor resi dan ekspedisi yang dipilih sudah sesuai.';
+            } else {
+                $friendlyMessage = 'Nomor resi belum tercatat atau layanan kurir sedang tidak tersedia. Silakan coba beberapa saat lagi.';
+            }
 
             return [
                 'success' => false,
-                'message' => $errorData['error'] ?? $errorData['message'] ?? 'Nomor resi tidak ditemukan atau belum tercatat di sistem kurir.',
+                'message' => $friendlyMessage,
             ];
         } catch (Throwable $e) {
             Log::error('Biteship trackWaybill exception', [
