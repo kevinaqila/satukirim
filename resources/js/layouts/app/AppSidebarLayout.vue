@@ -43,6 +43,6 @@ onMounted(() => {
         </AppContent>
         <MobileBottomNav />
         <SettingsModal />
-        <Toaster />
+        <Toaster position="top-right" />
     </AppShell>
 </template>

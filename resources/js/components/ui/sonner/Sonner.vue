@@ -11,11 +11,24 @@ const props = defineProps<ToasterProps>()
 
 <template>
   <Sonner
+    rich-colors
     :class="cn('toaster group', props.class)"
     :style="{
-      '--normal-bg': 'var(--popover)',
-      '--normal-text': 'var(--popover-foreground)',
-      '--normal-border': 'var(--border)',
+      '--normal-bg': '#fdf2f6',
+      '--normal-text': '#612D53',
+      '--normal-border': '#853953',
+      '--success-bg': '#fdf2f6',
+      '--success-text': '#612D53',
+      '--success-border': '#853953',
+      '--info-bg': '#fdf2f6',
+      '--info-text': '#612D53',
+      '--info-border': '#853953',
+      '--warning-bg': '#fffbeb',
+      '--warning-text': '#92400e',
+      '--warning-border': '#d97706',
+      '--error-bg': '#fef2f2',
+      '--error-text': '#991b1b',
+      '--error-border': '#dc2626',
       '--border-radius': 'var(--radius)',
     }"
     v-bind="props"
