@@ -3,93 +3,168 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mode Offline - SatuKirim</title>
+    <meta name="theme-color" content="#853953">
+    <title>Koneksi Terputus - SatuKirim</title>
     <style>
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
         body {
-            background-color: #fcfbfb;
-            color: #1c1917;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f3f4f4;
+            color: #2c2c2c;
             display: flex;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            padding: 24px;
-            text-align: center;
+            min-height: 100dvh;
+            padding: 20px;
+            -webkit-font-smoothing: antialiased;
         }
-        .container {
-            max-width: 420px;
-            padding: 32px 24px;
+        .card {
+            width: 100%;
+            max-width: 390px;
             background: #ffffff;
-            border-radius: 24px;
             border: 1px solid #e7e5e4;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-radius: 20px;
+            padding: 32px 24px 28px;
+            text-align: center;
+            box-shadow: 0 8px 28px rgba(44, 44, 44, 0.06);
         }
-        .badge {
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #2c2c2c;
+        }
+        .icon-wrap {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            background: #fdf2f4;
+            border: 1px solid #f5d0d8;
+            color: #853953;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+        }
+        .status-pill {
             display: inline-flex;
             align-items: center;
             gap: 6px;
             padding: 4px 12px;
-            background: #fdf2f4;
-            color: #853953;
             border-radius: 9999px;
-            font-size: 11px;
-            font-weight: 700;
-            margin-bottom: 20px;
+            background: #fafaf9;
+            border: 1px solid #e7e5e4;
+            color: #57534e;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 14px;
         }
-        .icon {
-            width: 64px;
-            height: 64px;
-            border-radius: 20px;
-            background: linear-gradient(135deg, #853953, #b34065);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px auto;
-            font-size: 30px;
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 9999px;
+            background: #dc2626;
+        }
+        .status-pill.is-online {
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+            color: #065f46;
+        }
+        .status-pill.is-online .status-dot {
+            background: #10b981;
         }
         h1 {
-            font-size: 20px;
-            font-weight: 800;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            color: #1c1917;
             margin-bottom: 8px;
         }
         p {
-            font-size: 13px;
-            color: #78716c;
+            font-size: 13.5px;
+            color: #57534e;
             line-height: 1.6;
             margin-bottom: 24px;
         }
         .btn {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             width: 100%;
-            padding: 12px 20px;
+            height: 44px;
+            padding: 0 20px;
             background: #853953;
             color: #ffffff;
             border: none;
             border-radius: 12px;
-            font-size: 13px;
-            font-weight: 700;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
             cursor: pointer;
-            text-decoration: none;
-            transition: background 0.2s;
+            transition: background-color 0.15s ease, transform 0.1s ease;
         }
         .btn:hover {
             background: #6c2e43;
         }
+        .btn:active {
+            transform: scale(0.99);
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="badge">📡 Mode Offline PWA</div>
-        <div class="icon">📦</div>
-        <h1>Koneksi Terputus</h1>
-        <p>Anda sedang berada di luar jangkauan internet. Fitur offline shell SatuKirim tetap aktif. Sambungkan kembali perangkat Anda untuk melanjutkan transaksi.</p>
-        <button class="btn" onclick="window.location.reload()">Coba Muat Ulang</button>
-    </div>
+    <main class="card" role="main">
+        <div class="brand">
+            <svg width="26" height="22" viewBox="0 0 36 30" fill="none" aria-hidden="true">
+                <rect x="0" y="2" width="22" height="26" rx="11" fill="#853953" />
+                <rect x="14" y="2" width="22" height="26" rx="11" fill="#612D53" fill-opacity="0.88" />
+            </svg>
+            <span>SatuKirim</span>
+        </div>
+
+        <div class="icon-wrap" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h.01" />
+                <path d="M8.5 16.429a5 5 0 0 1 7 0" />
+                <path d="M5 12.859a10 10 0 0 1 5.17-2.69" />
+                <path d="M19 12.859a10 10 0 0 0-2.007-1.523" />
+                <path d="M2 8.82a15 15 0 0 1 4.177-2.643" />
+                <path d="M22 8.82a15 15 0 0 0-11.288-3.764" />
+                <path d="m2 2 20 20" />
+            </svg>
+        </div>
+
+        <h1>Koneksi Internet Terputus</h1>
+        <p>Periksa sambungan Wi-Fi atau data seluler Anda. Halaman akan dimuat ulang otomatis saat koneksi kembali.</p>
+
+        <button type="button" class="btn" onclick="window.location.reload()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+            </svg>
+            <span>Coba Muat Ulang</span>
+        </button>
+    </main>
+
+    <script>
+        window.addEventListener('online', function () {
+            var pill = document.getElementById('status-pill');
+            var text = document.getElementById('status-text');
+            if (pill) pill.classList.add('is-online');
+            if (text) text.textContent = 'Koneksi kembali, memuat ulang...';
+            setTimeout(function () {
+                window.location.reload();
+            }, 600);
+        });
+    </script>
 </body>
 </html>
