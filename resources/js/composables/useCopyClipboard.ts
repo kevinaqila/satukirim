@@ -1,4 +1,5 @@
 import { ref } from 'vue';
+import { toast } from 'vue-sonner';
 
 export async function copyToClipboard(text: string): Promise<boolean> {
     if (!text) return false;
@@ -32,9 +33,16 @@ export function useCopyClipboard(resetMs = 1800) {
     const copiedKey = ref<string | number | null>(null);
     let resetTimer: ReturnType<typeof setTimeout> | null = null;
 
-    const copy = async (key: string | number, text: string): Promise<boolean> => {
+    const copy = async (key: string | number, text: string, toastMessage = 'Berhasil disalin ke clipboard.'): Promise<boolean> => {
         const ok = await copyToClipboard(text);
-        if (!ok) return false;
+        if (!ok) {
+            toast.error('Gagal menyalin ke clipboard.');
+            return false;
+        }
+
+        if (toastMessage) {
+            toast.success(toastMessage);
+        }
 
         copiedKey.value = key;
         if (resetTimer) clearTimeout(resetTimer);
