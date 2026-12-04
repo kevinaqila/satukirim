@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('area_name')->nullable();
             $table->boolean('is_default')->default(false);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

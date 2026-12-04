@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
 
 /**
@@ -73,7 +74,7 @@ use Illuminate\Support\Carbon;
 ])]
 class Shipment extends Model
 {
-    use Auditable, HasFactory;
+    use Auditable, HasFactory, SoftDeletes;
 
     public const PLATFORM_FEE = 1000;
 
@@ -108,7 +109,7 @@ class Shipment extends Model
 
     public function store(): BelongsTo
     {
-        return $this->belongsTo(Store::class);
+        return $this->belongsTo(Store::class)->withTrashed();
     }
 
     public function notificationLogs(): HasMany
@@ -118,7 +119,7 @@ class Shipment extends Model
 
     public static function generateOrderNumber(): string
     {
-        $lastOrder = static::query()
+        $lastOrder = static::withTrashed()
             ->where('order_number', 'like', 'SK-%')
             ->orderByDesc('order_number')
             ->value('order_number');
@@ -127,7 +128,7 @@ class Shipment extends Model
         if ($lastOrder && preg_match('/^SK-(\d{4})/', $lastOrder, $matches)) {
             $nextNumber = ((int) $matches[1]) + 1;
         } else {
-            $nextNumber = static::query()->count() + 1;
+            $nextNumber = static::withTrashed()->count() + 1;
         }
 
         $seq = str_pad((string) $nextNumber, 4, '0', STR_PAD_LEFT);
