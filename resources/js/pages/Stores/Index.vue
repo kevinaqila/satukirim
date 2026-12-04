@@ -202,20 +202,23 @@ const formatStoreArea = (areaName: string | null, postalCode: string | null): st
                 </Link>
             </div>
 
-            <Dialog :open="isDeleteModalOpen" @update:open="(val) => isDeleteModalOpen = val">
-                <DialogContent class="sm:max-w-md">
-                    <DialogHeader>
+            <Dialog :open="isDeleteModalOpen" @update:open="(val) => { if (!deleteForm.processing) isDeleteModalOpen = val; }">
+                <DialogContent class="sm:max-w-md bg-white">
+                    <DialogHeader class="text-left">
                         <DialogTitle class="text-base sm:text-lg font-bold text-stone-900">
-                            Hapus Toko
+                            Hapus Toko?
                         </DialogTitle>
-                        <DialogDescription class="text-xs sm:text-sm text-stone-500">
-                            Apakah Anda yakin ingin menghapus toko "{{ storeToDelete?.name }}"? Tindakan ini tidak dapat dibatalkan.
+                        <DialogDescription class="text-xs sm:text-sm text-stone-600 leading-relaxed pt-1">
+                            Apakah Anda yakin ingin menghapus toko
+                            <span v-if="storeToDelete?.name" class="font-bold text-stone-900">{{ storeToDelete.name }}</span>?
+                            Tindakan ini tidak dapat dibatalkan.
                         </DialogDescription>
                     </DialogHeader>
-                    <DialogFooter class="pt-3 flex items-center justify-end gap-2">
+                    <DialogFooter class="pt-3 flex-row items-center justify-end gap-2">
                         <Button
                             type="button"
                             variant="outline"
+                            :disabled="deleteForm.processing"
                             @click="isDeleteModalOpen = false"
                             class="h-9 sm:h-10 px-4 text-xs sm:text-sm font-semibold bg-white border-stone-200 text-stone-700 hover:bg-stone-50 cursor-pointer shadow-2xs"
                         >
@@ -225,7 +228,7 @@ const formatStoreArea = (areaName: string | null, postalCode: string | null): st
                             type="button"
                             :disabled="deleteForm.processing"
                             @click="confirmDeleteStore"
-                            class="bg-red-700 hover:bg-red-800 text-white text-xs sm:text-sm font-semibold h-9 sm:h-10 px-4 rounded-md shadow-xs cursor-pointer transition-colors"
+                            class="h-9 sm:h-10 px-4 text-xs sm:text-sm font-semibold bg-red-700 hover:bg-red-800 text-white rounded-md shadow-xs cursor-pointer transition-colors"
                         >
                             <Loader2 v-if="deleteForm.processing" class="mr-2 size-4 animate-spin" />
                             Ya, Hapus Toko
