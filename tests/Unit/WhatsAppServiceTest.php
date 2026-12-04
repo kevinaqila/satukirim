@@ -139,7 +139,7 @@ test('whatsapp service queues shipment ready and status notifications to recipie
             && str_contains($job->message, 'Rp 100.000');
     });
     Queue::assertPushed(SendWhatsAppMessageJob::class, function (SendWhatsAppMessageJob $job) {
-        return str_contains($job->message, 'sedang mengantar paket menuju alamat Anda')
+        return str_contains($job->message, 'Kurir pengantar sedang membawa paket langsung ke alamat Anda')
             && str_contains($job->message, 'pembayaran COD sebesar *Rp 100.000*');
     });
     Queue::assertPushed(SendWhatsAppMessageJob::class, function (SendWhatsAppMessageJob $job) {

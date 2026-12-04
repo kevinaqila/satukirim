@@ -308,8 +308,8 @@ class WhatsAppService
 
         $statusMessages = [
             'picking_up' => 'Kurir sedang menjemput paket Anda dari lokasi penjual.',
-            'in_transit' => 'Paket Anda sedang dalam perjalanan menuju alamat tujuan.',
-            'dropping_off' => "Kurir sedang mengantar paket menuju alamat Anda. Mohon siapkan penerimaan paket{$codReminder}.",
+            'in_transit' => 'Paket Anda sudah diserahkan ke ekspedisi dan sedang dalam proses pengiriman.',
+            'dropping_off' => "Kurir pengantar sedang membawa paket langsung ke alamat Anda. Mohon pastikan ada penerima di lokasi{$codReminder}.",
             'delivered' => 'Paket Anda telah diterima di alamat tujuan. Terima kasih telah berbelanja!',
             'on_hold' => 'Pengiriman paket sedang ditahan sementara oleh pihak ekspedisi karena kendala pengantaran. Silakan pantau status resi atau hubungi penjual.',
             'cancelled' => 'Pengiriman paket ini telah dibatalkan. Silakan hubungi penjual untuk informasi lebih lanjut.',
