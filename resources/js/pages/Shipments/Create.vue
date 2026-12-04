@@ -187,6 +187,7 @@ onMounted(() => {
     const originAreaParam = search.get('origin_area_id');
     const destAreaIdParam = search.get('destination_area_id');
     const destAreaNameParam = search.get('destination_area_name');
+    const destPostalParam = search.get('destination_postal_code');
     const weightParam = search.get('weight');
     const lengthParam = search.get('length');
     const widthParam = search.get('width');
@@ -231,6 +232,10 @@ onMounted(() => {
         form.destination_area_id = destAreaIdParam;
         form.destination_area_name = destAreaNameParam;
         destAreaQuery.value = destAreaNameParam;
+        const resolvedPostal = destPostalParam || destAreaNameParam.match(/\b(\d{5})\b/)?.[1] || '';
+        if (resolvedPostal) {
+            form.destination_postal_code = resolvedPostal;
+        }
     }
 });
 

@@ -45,8 +45,9 @@ const showOriginDropdown = ref(false);
 
 const destinationQuery = ref('');
 const destinationAreaId = ref('');
+const destinationPostalCode = ref('');
 const isSearchingDest = ref(false);
-const destSuggestions = ref<Array<{ id: string; name: string }>>([]);
+const destSuggestions = ref<Array<{ id: string; name: string; postal_code?: string | number }>>([]);
 const showDestDropdown = ref(false);
 
 const packageWeight = ref('');
@@ -131,6 +132,7 @@ const resetOriginToDefaultStore = () => {
 let destSearchTimer: ReturnType<typeof setTimeout> | null = null;
 const onDestInputChange = () => {
     destinationAreaId.value = '';
+    destinationPostalCode.value = '';
     rateError.value = '';
     if (destSearchTimer) clearTimeout(destSearchTimer);
     const q = destinationQuery.value.trim();
@@ -157,9 +159,12 @@ const onDestInputChange = () => {
     }, 350);
 };
 
-const selectDestination = (area: { id: string; name: string }) => {
+const selectDestination = (area: { id: string; name: string; postal_code?: string | number }) => {
     destinationAreaId.value = area.id;
     destinationQuery.value = area.name;
+    destinationPostalCode.value = area.postal_code
+        ? String(area.postal_code)
+        : (area.name.match(/\b(\d{5})\b/)?.[1] || '');
     showDestDropdown.value = false;
 };
 
@@ -238,6 +243,7 @@ const buildCreateShipmentUrl = (rate?: RateResultItem) => {
     if (originAreaId.value) params.set('origin_area_id', originAreaId.value);
     if (destinationAreaId.value) params.set('destination_area_id', destinationAreaId.value);
     if (destinationQuery.value) params.set('destination_area_name', destinationQuery.value);
+    if (destinationPostalCode.value) params.set('destination_postal_code', destinationPostalCode.value);
     const parsedWeight = parseFloat(String(packageWeight.value));
     if (!Number.isNaN(parsedWeight) && parsedWeight >= 0.1) {
         const grams = Math.min(10000, Math.max(100, Math.round(parsedWeight * 1000)));
