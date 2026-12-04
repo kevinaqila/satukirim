@@ -66,13 +66,30 @@ const getWithdrawalStatusLabel = (status: string): string => {
     return 'Diproses';
 };
 
-const formatWithdrawalDestination = (notes?: string | null): string => {
-    if (!notes) return '-';
-    return notes
+const parseWithdrawalDestination = (notes?: string | null): { bankAccount: string; accountHolder: string | null } => {
+    if (!notes) {
+        return { bankAccount: '-', accountHolder: null };
+    }
+
+    const cleaned = notes
         .replace(/\[Xendit:\s*[^\]]+\]\s*/g, '')
         .replace(/\[Gagal:\s*[^\]]+\]/g, '')
         .replace(/^Transfer ke\s+/i, '')
-        .trim() || '-';
+        .trim();
+
+    if (!cleaned) {
+        return { bankAccount: '-', accountHolder: null };
+    }
+
+    const match = cleaned.match(/^(.*?)\s+a\/n\s+(.+)$/i);
+    if (match) {
+        return {
+            bankAccount: match[1].trim(),
+            accountHolder: `a/n ${match[2].trim()}`,
+        };
+    }
+
+    return { bankAccount: cleaned, accountHolder: null };
 };
 </script>
 
@@ -181,10 +198,18 @@ const formatWithdrawalDestination = (notes?: string | null): string => {
                             {{ getWithdrawalStatusLabel(wd.status) }}
                         </span>
                     </div>
-                    <div class="flex items-baseline justify-between gap-2">
-                        <span class="text-xs text-stone-600 truncate">
-                            {{ formatWithdrawalDestination(wd.notes) }}
-                        </span>
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0 text-xs leading-snug">
+                            <div class="text-stone-700 font-medium break-words">
+                                {{ parseWithdrawalDestination(wd.notes).bankAccount }}
+                            </div>
+                            <div
+                                v-if="parseWithdrawalDestination(wd.notes).accountHolder"
+                                class="text-stone-500 break-words"
+                            >
+                                {{ parseWithdrawalDestination(wd.notes).accountHolder }}
+                            </div>
+                        </div>
                         <span class="text-sm font-bold text-[#2C2C2C] tabular-nums shrink-0">
                             Rp {{ Number(wd.amount).toLocaleString('id-ID') }}
                         </span>
@@ -223,8 +248,14 @@ const formatWithdrawalDestination = (notes?: string | null): string => {
                         <TableCell class="text-xs text-stone-500 whitespace-nowrap">
                             {{ formatDateTime(wd.created_at) }}
                         </TableCell>
-                        <TableCell class="text-sm text-stone-800 max-w-[260px] truncate" :title="formatWithdrawalDestination(wd.notes)">
-                            {{ formatWithdrawalDestination(wd.notes) }}
+                        <TableCell class="text-sm text-stone-800 whitespace-normal break-words">
+                            <div>{{ parseWithdrawalDestination(wd.notes).bankAccount }}</div>
+                            <div
+                                v-if="parseWithdrawalDestination(wd.notes).accountHolder"
+                                class="text-xs text-stone-500 mt-0.5"
+                            >
+                                {{ parseWithdrawalDestination(wd.notes).accountHolder }}
+                            </div>
                         </TableCell>
                         <TableCell class="text-right text-sm font-bold text-[#2C2C2C] tabular-nums whitespace-nowrap">
                             Rp {{ Number(wd.amount).toLocaleString('id-ID') }}
