@@ -59,7 +59,11 @@ const rateError = ref('');
 const showRateResultsModal = ref(false);
 
 const parsedDimensions = computed(() => {
-    const raw = [packageLength.value.trim(), packageWidth.value.trim(), packageHeight.value.trim()];
+    const raw = [
+        String(packageLength.value ?? '').trim(),
+        String(packageWidth.value ?? '').trim(),
+        String(packageHeight.value ?? '').trim(),
+    ];
     const filled = raw.filter((v) => v !== '');
     if (filled.length === 0) {
         return { state: 'empty' as const, length: null, width: null, height: null };
