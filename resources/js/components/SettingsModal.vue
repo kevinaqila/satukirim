@@ -50,6 +50,8 @@ const navItems = [
     },
 ];
 
+const hasPassword = computed<boolean>(() => Boolean((page.props.auth as { hasPassword?: boolean } | undefined)?.hasPassword ?? true));
+
 const profileForm = useForm({
     name: user.value?.name || '',
     email: user.value?.email || '',
@@ -361,8 +363,15 @@ onUnmounted(() => {
                         </div>
 
                         <div v-else-if="activeSettingsTab === 'security'" class="w-full space-y-5">
+                            <p
+                                v-if="!hasPassword"
+                                class="rounded-lg border border-[#853953]/20 bg-[#fdf2f6] px-3.5 py-2.5 text-xs text-[#612D53] leading-relaxed"
+                            >
+                                Akun Anda terdaftar melalui Google dan belum memiliki kata sandi. Buat kata sandi di bawah ini agar Anda juga bisa masuk menggunakan email dan kata sandi.
+                            </p>
+
                             <form @submit.prevent="submitPassword" class="space-y-4">
-                                <div class="space-y-1.5">
+                                <div v-if="hasPassword" class="space-y-1.5">
                                     <Label for="current-password" class="text-xs sm:text-sm font-semibold text-stone-800">
                                         Kata Sandi Saat Ini
                                     </Label>
@@ -414,7 +423,7 @@ onUnmounted(() => {
                                         class="bg-[#853953] hover:bg-[#6c2e43] text-white text-xs sm:text-sm font-semibold h-9 sm:h-10 px-5 rounded-lg shadow-xs cursor-pointer"
                                     >
                                         <Loader2 v-if="passwordForm.processing" class="mr-2 size-4 animate-spin" />
-                                        Perbarui Kata Sandi
+                                        {{ hasPassword ? 'Perbarui Kata Sandi' : 'Buat Kata Sandi' }}
                                     </Button>
 
                                     <span v-if="isPasswordSaved" class="inline-flex items-center gap-1 text-xs text-emerald-600 font-medium">

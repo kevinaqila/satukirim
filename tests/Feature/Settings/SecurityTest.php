@@ -95,3 +95,24 @@ test('correct password must be provided to update password', function () {
         ->assertSessionHasErrors('current_password')
         ->assertRedirect(route('security.edit'));
 });
+
+test('google user without password can set a new password without current password', function () {
+    $user = User::factory()->create([
+        'google_id' => 'google-123456',
+        'password' => null,
+    ]);
+
+    $response = $this
+        ->actingAs($user)
+        ->from(route('security.edit'))
+        ->put(route('user-password.update'), [
+            'password' => 'new-password1',
+            'password_confirmation' => 'new-password1',
+        ]);
+
+    $response
+        ->assertSessionHasNoErrors()
+        ->assertRedirect(route('security.edit'));
+
+    expect(Hash::check('new-password1', $user->refresh()->password))->toBeTrue();
+});

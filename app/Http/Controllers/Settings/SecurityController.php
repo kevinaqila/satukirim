@@ -38,11 +38,18 @@ class SecurityController extends Controller
      */
     public function update(PasswordUpdateRequest $request): RedirectResponse
     {
+        $hadPassword = filled($request->user()->password);
+
         $request->user()->update([
             'password' => $request->password,
         ]);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Kata sandi berhasil diperbarui.']);
+        Inertia::flash('toast', [
+            'type' => 'success',
+            'message' => $hadPassword
+                ? 'Kata sandi berhasil diperbarui.'
+                : 'Kata sandi berhasil dibuat.',
+        ]);
 
         return back();
     }

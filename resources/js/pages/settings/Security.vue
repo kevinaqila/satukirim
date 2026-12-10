@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { Form, Head } from '@inertiajs/vue3';
+import { Form, Head, usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
 import SecurityController from '@/actions/App/Http/Controllers/Settings/SecurityController';
 import DeleteUser from '@/components/DeleteUser.vue';
 import InputError from '@/components/InputError.vue';
@@ -13,6 +14,8 @@ type Props = {
 };
 
 const props = defineProps<Props>();
+const page = usePage();
+const hasPassword = computed<boolean>(() => Boolean((page.props.auth as { hasPassword?: boolean } | undefined)?.hasPassword ?? true));
 
 defineOptions({
     layout: {
@@ -45,7 +48,14 @@ defineOptions({
                 class="space-y-4"
                 v-slot="{ errors, processing }"
             >
-                <div class="grid gap-1.5">
+                <p
+                    v-if="!hasPassword"
+                    class="rounded-lg border border-[#853953]/20 bg-[#fdf2f6] px-3.5 py-2.5 text-xs text-[#612D53] leading-relaxed"
+                >
+                    Akun Anda terdaftar melalui Google dan belum memiliki kata sandi. Buat kata sandi di bawah ini agar Anda juga bisa masuk menggunakan email dan kata sandi.
+                </p>
+
+                <div v-if="hasPassword" class="grid gap-1.5">
                     <Label for="current_password" class="text-xs sm:text-sm font-semibold text-stone-800">
                         Kata Sandi Saat Ini
                     </Label>
@@ -96,7 +106,7 @@ defineOptions({
                         class="bg-[#853953] hover:bg-[#6c2e43] text-white font-semibold text-xs sm:text-sm h-9 sm:h-10 px-5 rounded-md shadow-xs cursor-pointer"
                         data-test="update-password-button"
                     >
-                        Perbarui Kata Sandi
+                        {{ hasPassword ? 'Perbarui Kata Sandi' : 'Buat Kata Sandi' }}
                     </Button>
                 </div>
             </Form>
