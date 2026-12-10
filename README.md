@@ -1,5 +1,6 @@
 # SatuKirim — Multi-Courier Logistics & COD Aggregator for Indonesian SMEs
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-satukirim.app-853953?style=flat-square&logo=googlechrome&logoColor=white)](https://satukirim.app)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&logo=php&logoColor=white)
 ![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)
 ![Vue.js](https://img.shields.io/badge/Vue.js-3.5-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)
@@ -9,6 +10,8 @@
 ![License](https://img.shields.io/badge/License-MIT-853953?style=flat-square)
 
 **SatuKirim** is a full-stack web application built for Indonesian SMEs (UMKM) to compare multi-courier shipping rates, create prepaid & Cash-on-Delivery (COD) shipments, track deliveries in real time, automate WhatsApp customer notifications, and manage COD wallet disbursements from a single dashboard.
+
+**Live Demo:** https://satukirim.app
 
 ---
 
