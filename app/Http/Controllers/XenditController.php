@@ -77,8 +77,11 @@ class XenditController extends Controller
             ]);
         }
 
-        Log::warning('Xendit webhook: record not found', ['external_id' => $externalId]);
+        Log::info('Xendit webhook: record not found, ignoring', ['external_id' => $externalId]);
 
-        return response()->json(['message' => 'Record not found for given external_id'], 404);
+        return response()->json([
+            'status' => 'ignored',
+            'message' => 'Record not found for given external_id',
+        ]);
     }
 }
