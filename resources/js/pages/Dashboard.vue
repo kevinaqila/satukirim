@@ -96,7 +96,7 @@ const currentDateShort = computed(() => {
     <AppTopBar show-mobile-brand>
         <template #title>
             <h1 class="hidden md:block text-base sm:text-lg lg:text-xl font-bold tracking-tight text-white truncate">
-                Halo, {{ user?.name || 'Partner UMKM' }}
+                Selamat datang, {{ user?.name || 'Partner UMKM' }}
             </h1>
         </template>
         <template #actions>
@@ -109,6 +109,15 @@ const currentDateShort = computed(() => {
     </AppTopBar>
 
     <div class="flex h-full flex-1 flex-col gap-3.5 sm:gap-4 p-3 sm:p-4 lg:p-5 w-full">
+        <div class="md:hidden">
+            <h1 class="text-base font-bold tracking-tight text-[#2C2C2C] truncate">
+                Selamat datang, {{ user?.name || 'Partner UMKM' }}
+            </h1>
+            <p class="text-xs text-stone-500 mt-0.5">
+                {{ isSuperAdmin ? 'Ringkasan aktivitas platform SatuKirim hari ini.' : 'Pantau pengiriman dan saldo COD toko Anda hari ini.' }}
+            </p>
+        </div>
+
         <SuperAdminDashboard
             v-if="isSuperAdmin"
             :metrics="metrics"
