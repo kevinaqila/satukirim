@@ -9,6 +9,7 @@ import type { CreateShipmentItem } from '@/types/shipments';
 defineProps<{
     items: CreateShipmentItem[];
     totalWeightKg: string;
+    isWeightExceeded?: boolean;
     errors: Record<string, string | undefined>;
 }>();
 
@@ -47,7 +48,10 @@ const getVolumetricKg = (item: CreateShipmentItem): string | null => {
                 <Package class="size-4.5 text-[#853953]" />
                 <span>Rincian Barang</span>
             </h2>
-            <span class="text-sm font-medium text-stone-500">
+            <span
+                class="text-sm font-medium"
+                :class="isWeightExceeded ? 'text-red-600 font-semibold' : 'text-stone-500'"
+            >
                 Total {{ totalWeightKg }} kg ({{ items.length }} barang)
             </span>
         </div>
@@ -248,6 +252,14 @@ const getVolumetricKg = (item: CreateShipmentItem): string | null => {
             </span>
         </div>
 
+        <div
+            v-if="isWeightExceeded"
+            class="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs sm:text-sm font-medium text-red-700"
+        >
+            Total berat semua barang ({{ totalWeightKg }} kg) melebihi batas maksimal 10 kg (10.000 gram). Kurangi berat atau jumlah barang untuk melanjutkan.
+        </div>
+
+        <InputError :message="errors.weight" />
         <InputError :message="errors.items" />
         <InputError :message="errors.item_value" />
     </div>

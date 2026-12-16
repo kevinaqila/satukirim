@@ -122,6 +122,10 @@ class ShipmentController extends Controller
             'items.*.length' => ['nullable', 'integer', 'min:1', 'max:500', 'required_with:items.*.width,items.*.height'],
             'items.*.width' => ['nullable', 'integer', 'min:1', 'max:500', 'required_with:items.*.length,items.*.height'],
             'items.*.height' => ['nullable', 'integer', 'min:1', 'max:500', 'required_with:items.*.length,items.*.width'],
+        ], [
+            'weight.max' => 'Total berat paket maksimal 10 kg (10.000 gram).',
+            'items.*.weight.max' => 'Berat per barang maksimal 10.000 gram (10 kg).',
+            'items.*.weight.min' => 'Berat per barang minimal 10 gram.',
         ]);
 
         $store = $request->user()->stores()->findOrFail($validated['store_id']);
@@ -171,6 +175,9 @@ class ShipmentController extends Controller
             'is_cod' => ['nullable', 'boolean'],
             'payment_type' => ['nullable', 'string', 'in:non_cod,cod'],
         ], [
+            'weight.max' => 'Total berat paket maksimal 10 kg (10.000 gram).',
+            'items.*.weight.max' => 'Berat per barang maksimal 10.000 gram (10 kg).',
+            'items.*.weight.min' => 'Berat per barang minimal 10 gram.',
             'items.*.length.required_with' => 'Isi lengkap panjang, lebar, dan tinggi (cm) atau kosongkan ketiganya.',
             'items.*.width.required_with' => 'Isi lengkap panjang, lebar, dan tinggi (cm) atau kosongkan ketiganya.',
             'items.*.height.required_with' => 'Isi lengkap panjang, lebar, dan tinggi (cm) atau kosongkan ketiganya.',
@@ -224,8 +231,14 @@ class ShipmentController extends Controller
                 $normalizedItems[] = $normalizedItem;
             }
 
+            if ($computedWeight > 10000) {
+                return back()->withErrors([
+                    'weight' => 'Total berat semua barang maksimal 10 kg (10.000 gram).',
+                ])->withInput();
+            }
+
             $items = $normalizedItems;
-            $validated['weight'] = min(10000, max(100, $computedWeight));
+            $validated['weight'] = max(100, $computedWeight);
             $validated['item_value'] = $computedValue;
             $validated['item_description'] = implode(', ', $summaryNames);
         }

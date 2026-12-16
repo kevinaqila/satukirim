@@ -107,11 +107,7 @@ const removeItem = (index: number) => {
     form.items.splice(index, 1);
 };
 
-const hasValidItemWeights = computed(() => {
-    return form.items.length > 0 && form.items.every((it) => it.qty !== null && Number(it.qty) >= 1 && it.weight !== null && Number(it.weight) >= 10);
-});
-
-const totalWeightGrams = computed(() => {
+const rawTotalWeightGrams = computed(() => {
     const sum = form.items.reduce((acc, it) => {
         const q = Number(it.qty);
         const w = Number(it.weight);
@@ -120,7 +116,28 @@ const totalWeightGrams = computed(() => {
         }
         return acc + q * w;
     }, 0);
-    return sum > 0 ? Math.min(10000, Math.max(100, Math.round(sum))) : 0;
+    return Math.round(sum);
+});
+
+const isWeightExceeded = computed(() => rawTotalWeightGrams.value > 10000);
+
+const hasValidItemWeights = computed(() => {
+    return (
+        form.items.length > 0 &&
+        !isWeightExceeded.value &&
+        form.items.every(
+            (it) =>
+                it.qty !== null &&
+                Number(it.qty) >= 1 &&
+                it.weight !== null &&
+                Number(it.weight) >= 10 &&
+                Number(it.weight) <= 10000,
+        )
+    );
+});
+
+const totalWeightGrams = computed(() => {
+    return rawTotalWeightGrams.value > 0 ? Math.max(100, rawTotalWeightGrams.value) : 0;
 });
 
 const totalWeightKg = computed(() => {
@@ -798,6 +815,7 @@ const submitOrder = () => {
                 <ShipmentItemsCard
                     :items="form.items"
                     :total-weight-kg="totalWeightKg"
+                    :is-weight-exceeded="isWeightExceeded"
                     :errors="(form.errors as Record<string, string | undefined>)"
                     @add-item="addItem"
                     @remove-item="removeItem"
