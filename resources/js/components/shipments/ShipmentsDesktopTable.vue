@@ -345,7 +345,10 @@ const { copy, isCopied } = useCopyClipboard();
                     </TableCell>
 
                     <TableCell v-if="columnVisibility.status" class="text-center">
-                        <span class="text-sm font-bold text-primary">
+                        <span
+                            class="text-sm font-bold whitespace-nowrap"
+                            :class="getShipmentStatus(item.status).textClass"
+                        >
                             {{ getShipmentStatus(item.status).label }}
                         </span>
                     </TableCell>

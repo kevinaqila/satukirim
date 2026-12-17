@@ -373,7 +373,10 @@ const overallDeliveryRate = computed(() => {
                                 <span class="text-sm font-bold text-[#2C2C2C] tabular-nums block leading-snug">
                                     Rp {{ formatRupiah(s.total_amount) }}
                                 </span>
-                                <span class="text-xs font-medium text-stone-500 whitespace-nowrap block leading-snug">
+                                <span
+                                    class="text-xs font-semibold whitespace-nowrap block leading-snug"
+                                    :class="getShipmentStatus(s.status).textClass"
+                                >
                                     {{ getShipmentStatus(s.status).label }}
                                 </span>
                             </div>
@@ -412,7 +415,10 @@ const overallDeliveryRate = computed(() => {
                             </div>
 
                             <div class="text-right shrink-0">
-                                <span class="text-sm font-bold text-[#853953] block leading-snug">
+                                <span
+                                    class="text-sm font-bold block leading-snug whitespace-nowrap"
+                                    :class="getShipmentStatus(feed.status).textClass"
+                                >
                                     {{ getShipmentStatus(feed.status).label }}
                                 </span>
                                 <span class="text-xs text-stone-400 whitespace-nowrap block leading-snug">

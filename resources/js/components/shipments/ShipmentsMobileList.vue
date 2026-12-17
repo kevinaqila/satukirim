@@ -44,7 +44,10 @@ const emit = defineEmits<{
                     </Link>
 
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <span class="text-xs font-bold text-primary text-right">
+                        <span
+                            class="text-xs font-bold text-right whitespace-nowrap"
+                            :class="getShipmentStatus(item.status).textClass"
+                        >
                             {{ getShipmentStatus(item.status).label }}
                         </span>
 

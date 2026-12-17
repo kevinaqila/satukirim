@@ -386,7 +386,10 @@ const codPercentage = computed(() => {
                                 <span class="text-sm font-bold text-[#2C2C2C] tabular-nums block leading-snug">
                                     Rp {{ formatRupiah(s.total_amount) }}
                                 </span>
-                                <span class="text-xs font-medium text-stone-500 whitespace-nowrap block leading-snug">
+                                <span
+                                    class="text-xs font-semibold whitespace-nowrap block leading-snug"
+                                    :class="getShipmentStatus(s.status).textClass"
+                                >
                                     {{ getShipmentStatus(s.status).label }}
                                 </span>
                             </div>
