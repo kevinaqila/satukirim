@@ -40,7 +40,7 @@ const emit = defineEmits<{
                     <div class="footer-col">
                         <h3 class="footer-col-title">Navigasi</h3>
                         <ul class="footer-col-links">
-                            <li><a href="#layanan" @click="emit('scrollTo', 'layanan', $event)">Cek Ongkir &amp; Riwayat Pengiriman</a></li>
+                            <li><a href="#layanan" @click="emit('scrollTo', 'layanan', $event)">Cek Ongkir &amp; Tracking Paket</a></li>
                             <li><a href="#cara-kerja" @click="emit('scrollTo', 'cara-kerja', $event)">Cara Kerja</a></li>
                             <li><a href="#perbandingan" @click="emit('scrollTo', 'perbandingan', $event)">Keunggulan</a></li>
                             <li><a href="#fitur" @click="emit('scrollTo', 'fitur', $event)">Fitur Lengkap</a></li>

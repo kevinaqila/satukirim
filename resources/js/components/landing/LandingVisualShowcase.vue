@@ -20,7 +20,7 @@ import { vReveal } from '@/data/landing';
                             <span>Notifikasi WhatsApp Otomatis</span>
                         </div>
                         <h3 class="card-feature-title">Kirim Resi &amp; Update Status ke WA</h3>
-                        <p class="card-feature-sub">Pembeli langsung menerima nomor resi dan tautan riwayat pengiriman lewat WhatsApp saat paket diproses, tanpa kirim manual.</p>
+                        <p class="card-feature-sub">Pembeli langsung menerima nomor resi dan tautan tracking paket lewat WhatsApp saat paket diproses, tanpa kirim manual.</p>
                     </div>
 
                     <div class="mockup-frame wa-phone-frame">
@@ -156,7 +156,7 @@ import { vReveal } from '@/data/landing';
                             <span class="dot-status pulse-dot"></span>
                             <span>Update Status Otomatis</span>
                         </div>
-                        <h3 class="card-feature-title">Riwayat Pengiriman Terpadu</h3>
+                        <h3 class="card-feature-title">Tracking Paket Terpadu</h3>
                         <p class="card-feature-sub">Pantau status kiriman dari kurir jemput hingga paket diterima pembeli di satu layar.</p>
                     </div>
 

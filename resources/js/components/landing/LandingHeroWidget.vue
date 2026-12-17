@@ -519,13 +519,13 @@ async function submitWidget(): Promise<void> {
                     <Wallet class="icon" style="width: 1rem; height: 1rem" /> Cek Ongkir
                 </button>
                 <button type="button" class="tab" :class="{ active: tab === 'resi' }" @click="resetTab('resi')">
-                    <Package class="icon" style="width: 1rem; height: 1rem" /> Riwayat Pengiriman
+                    <Package class="icon" style="width: 1rem; height: 1rem" /> Tracking Paket
                 </button>
             </div>
             <form class="widget-body" @submit.prevent="submitWidget">
-                <p class="widget-title">{{ tab === 'ongkir' ? 'Berapa ongkir paketmu hari ini?' : 'Cek riwayat status pengiriman' }}</p>
+                <p class="widget-title">{{ tab === 'ongkir' ? 'Berapa ongkir paketmu hari ini?' : 'Lacak posisi & status paketmu' }}</p>
                 <p class="widget-sub">
-                    {{ tab === 'ongkir' ? 'Bandingkan tarif terbaik dari 8 ekspedisi resmi (JNE, J&T, SiCepat, AnterAja, TIKI, POS, Ninja, Lion).' : 'Masukkan nomor resi resmi untuk melihat riwayat status pengantaran paket.' }}
+                    {{ tab === 'ongkir' ? 'Bandingkan tarif terbaik dari 8 ekspedisi resmi (JNE, J&T, SiCepat, AnterAja, TIKI, POS, Ninja, Lion).' : 'Masukkan nomor resi resmi untuk melacak posisi dan status pengantaran paket.' }}
                 </p>
 
                 <div v-if="tab === 'ongkir'" class="quick-routes">
@@ -752,7 +752,7 @@ async function submitWidget(): Promise<void> {
                     <Loader2 v-if="isSearchingRates || isTrackingResi" class="icon btn-spin" style="width: 1rem; height: 1rem" />
                     <Search v-else class="icon" style="width: 1rem; height: 1rem" />
                     <span v-if="tab === 'ongkir'">{{ isSearchingRates ? 'Memeriksa Tarif Kurir...' : 'Lihat Pilihan Ongkos Kirim' }}</span>
-                    <span v-else>{{ isTrackingResi ? 'Memuat Riwayat Paket...' : 'Cek Riwayat Pengiriman' }}</span>
+                    <span v-else>{{ isTrackingResi ? 'Melacak Paket...' : 'Tracking Paket' }}</span>
                 </button>
 
                 <div v-if="showDemo && tab === 'ongkir'" class="results">
@@ -810,7 +810,7 @@ async function submitWidget(): Promise<void> {
                     <template v-else-if="trackResult">
                         <div class="results-header">
                             <div class="results-heading-row">
-                                <span class="results-title">Detail Riwayat Pengiriman</span>
+                                <span class="results-title">Detail Tracking Paket</span>
                                 <span class="results-badge" :class="`status-${getShipmentStatus(trackResult.status).variant}`">
                                     {{ getShipmentStatus(trackResult.status).label }}
                                 </span>
@@ -854,7 +854,7 @@ async function submitWidget(): Promise<void> {
                         </div>
 
                         <div class="track-timeline-wrap">
-                            <div class="track-timeline-title">Riwayat Pengiriman</div>
+                            <div class="track-timeline-title">Tracking Paket</div>
                             <div class="track-timeline-list">
                                 <div
                                     v-for="(step, idx) in trackTimelineSteps"
