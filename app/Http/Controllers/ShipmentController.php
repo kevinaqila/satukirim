@@ -361,18 +361,35 @@ class ShipmentController extends Controller
             }
         }
 
-        if (! empty($shipment->biteship_order_id) && ! in_array($shipment->status, ['delivered', 'cancelled', 'disposed'], true)) {
+        $courierDriver = null;
+
+        if (! empty($shipment->biteship_order_id)) {
             $orderResult = $this->biteship->getOrder($shipment->biteship_order_id);
             if (! empty($orderResult['success']) && ! empty($orderResult['data'])) {
                 $orderData = $orderResult['data'];
-                $historyList = $orderData['courier']['history'] ?? ($orderData['history'] ?? null);
+                $courier = is_array($orderData['courier'] ?? null) ? $orderData['courier'] : [];
+                $driverName = trim((string) ($courier['driver_name'] ?? $courier['name'] ?? ''));
+                $driverPhone = trim((string) ($courier['driver_phone'] ?? $courier['phone'] ?? ''));
+                $driverPlate = trim((string) ($courier['driver_plate_number'] ?? $courier['plate_number'] ?? ''));
 
-                $shipment = $this->biteship->syncShipmentTracking(
-                    shipment: $shipment,
-                    biteshipStatus: isset($orderData['status']) ? (string) $orderData['status'] : null,
-                    waybillId: isset($orderData['courier']['waybill_id']) ? (string) $orderData['courier']['waybill_id'] : null,
-                    historyItems: is_array($historyList) ? $historyList : null,
-                );
+                if ($driverName !== '' || $driverPhone !== '' || $driverPlate !== '') {
+                    $courierDriver = [
+                        'name' => $driverName !== '' ? $driverName : null,
+                        'phone' => $driverPhone !== '' ? $driverPhone : null,
+                        'plate_number' => $driverPlate !== '' ? $driverPlate : null,
+                    ];
+                }
+
+                if (! in_array($shipment->status, ['delivered', 'cancelled', 'disposed'], true)) {
+                    $historyList = $orderData['courier']['history'] ?? ($orderData['history'] ?? null);
+
+                    $shipment = $this->biteship->syncShipmentTracking(
+                        shipment: $shipment,
+                        biteshipStatus: isset($orderData['status']) ? (string) $orderData['status'] : null,
+                        waybillId: isset($orderData['courier']['waybill_id']) ? (string) $orderData['courier']['waybill_id'] : null,
+                        historyItems: is_array($historyList) ? $historyList : null,
+                    );
+                }
             }
         }
 
@@ -381,6 +398,7 @@ class ShipmentController extends Controller
         return Inertia::render('Shipments/Show', [
             'shipment' => $shipment,
             'isSuperAdmin' => $request->user()->isSuperAdmin(),
+            'courierDriver' => $courierDriver,
         ]);
     }
 

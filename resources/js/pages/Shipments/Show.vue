@@ -29,6 +29,11 @@ import type { ShipmentDetail } from '@/types/shipments';
 const props = defineProps<{
     shipment: ShipmentDetail;
     isSuperAdmin?: boolean;
+        courierDriver?: {
+        name: string | null;
+        phone: string | null;
+        plate_number: string | null;
+    } | null;
 }>();
 
 defineOptions({
@@ -445,7 +450,10 @@ onMounted(() => {
             </div>
 
             <div class="lg:col-span-5 lg:sticky lg:top-4 space-y-4">
-                <ShipmentTrackingTimeline :shipment="shipment" />
+                <ShipmentTrackingTimeline
+                    :shipment="shipment"
+                    :courier-driver="courierDriver"
+                />
             </div>
         </div>
 

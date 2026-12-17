@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check } from '@lucide/vue';
+import { Check, Phone } from '@lucide/vue';
 import { computed } from 'vue';
 import { useCopyClipboard } from '@/composables/useCopyClipboard';
 import { formatTrackingNote, getCourierLogo, getShipmentStatus } from '@/lib/status';
@@ -7,6 +7,11 @@ import type { ShipmentDetail } from '@/types/shipments';
 
 const props = defineProps<{
     shipment: ShipmentDetail;
+    courierDriver?: {
+        name: string | null;
+        phone: string | null;
+        plate_number: string | null;
+    } | null;
 }>();
 
 const { copy, isCopied } = useCopyClipboard();
@@ -229,11 +234,11 @@ const trackingSteps = computed(() => {
             </span>
         </div>
 
-        <div class="py-2.5 px-3.5 rounded bg-stone-50 text-xs md:text-sm my-3">
-            <div class="flex items-center justify-between">
-                <div>
+        <div class="py-2.5 px-3.5 rounded bg-stone-50 text-xs md:text-sm my-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
                     <span class="text-stone-400 block text-xs">Nomor Resi (AWB)</span>
-                    <span class="font-semibold text-stone-800">
+                    <span class="font-semibold text-stone-800 break-all">
                         {{ shipment.waybill_number || 'Menunggu Pickup' }}
                     </span>
                 </div>
@@ -241,11 +246,35 @@ const trackingSteps = computed(() => {
                     v-if="shipment.waybill_number"
                     type="button"
                     @click="copy('waybill', shipment.waybill_number)"
-                    class="text-xs md:text-sm text-[#853953] hover:underline font-semibold cursor-pointer inline-flex items-center gap-1"
+                    class="text-xs md:text-sm text-[#853953] hover:underline font-semibold cursor-pointer inline-flex items-center gap-1 shrink-0"
                 >
                     <Check v-if="isCopied('waybill')" class="size-3.5 text-emerald-600" />
                     <span>{{ isCopied('waybill') ? 'Tersalin' : 'Salin' }}</span>
                 </button>
+            </div>
+
+            <div
+                v-if="courierDriver"
+                class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pt-2 border-t border-stone-200/60 text-xs"
+            >
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 min-w-0">
+                    <span>
+                        <span class="text-stone-400">Driver:</span>
+                        <span class="font-semibold text-stone-800 ml-1">{{ courierDriver.name || '-' }}</span>
+                    </span>
+                    <span v-if="courierDriver.plate_number">
+                        <span class="text-stone-400">Plat:</span>
+                        <span class="font-semibold text-stone-700 uppercase tabular-nums ml-1">{{ courierDriver.plate_number }}</span>
+                    </span>
+                </div>
+                <a
+                    v-if="courierDriver.phone"
+                    :href="`tel:${courierDriver.phone}`"
+                    class="inline-flex items-center gap-1 font-semibold text-[#853953] hover:underline tabular-nums shrink-0"
+                >
+                    <Phone class="size-3" />
+                    <span>{{ courierDriver.phone }}</span>
+                </a>
             </div>
         </div>
 
