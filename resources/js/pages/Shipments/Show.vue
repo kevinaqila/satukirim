@@ -5,12 +5,17 @@ import {
     ArrowLeft,
     Check,
     CheckCircle2,
+    Clock,
     Copy,
     CreditCard,
     ExternalLink,
     Loader2,
+    PackageCheck,
     Printer,
+    RotateCcw,
+    Truck,
     Users,
+    XCircle,
 } from '@lucide/vue';
 import { computed, onMounted, ref } from 'vue';
 import AppTopBar from '@/components/AppTopBar.vue';
@@ -91,6 +96,57 @@ const formatDestinationArea = (area?: string | null, postal?: string | null): st
     }
     return cleanArea;
 };
+
+const statusMeta = computed(() => {
+    const s = (props.shipment.status || '').toLowerCase();
+
+    if (s === 'delivered') {
+        return {
+            icon: CheckCircle2,
+            description: 'Paket telah diterima di alamat tujuan.',
+        };
+    }
+
+    if (['cancelled', 'rejected', 'courier_not_found', 'disposed'].includes(s)) {
+        return {
+            icon: XCircle,
+            description: 'Pengiriman dihentikan atau dibatalkan.',
+        };
+    }
+
+    if (['returned', 'return_in_transit'].includes(s)) {
+        return {
+            icon: RotateCcw,
+            description: 'Paket sedang dalam proses pengembalian ke pengirim.',
+        };
+    }
+
+    if (['picking_up', 'in_transit', 'dropping_off', 'on_hold'].includes(s)) {
+        return {
+            icon: Truck,
+            description: 'Paket sedang dalam proses pengantaran oleh kurir.',
+        };
+    }
+
+    if (['confirmed', 'allocated', 'picked'].includes(s)) {
+        return {
+            icon: PackageCheck,
+            description: 'Pesanan telah terkonfirmasi dan diproses pihak ekspedisi.',
+        };
+    }
+
+    if (s === 'pending_payment') {
+        return {
+            icon: Clock,
+            description: 'Menunggu pembayaran ongkos kirim agar resi dapat diterbitkan.',
+        };
+    }
+
+    return {
+        icon: Clock,
+        description: 'Pesanan siap dan menunggu penjemputan kurir.',
+    };
+});
 
 const printLabel = () => {
     window.print();
@@ -236,7 +292,7 @@ onMounted(() => {
                 </div>
             </div>
 
-            <div class="flex flex-col items-end gap-1 shrink-0">
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
                 <Button
                     v-if="shipment.status !== 'pending_payment'"
                     @click="printLabel"
@@ -248,10 +304,9 @@ onMounted(() => {
                     <span>Cetak Label Resi</span>
                 </Button>
 
-                <div class="flex items-center gap-1.5 mt-0 md:mt-2">
-                    <span class="text-sm md:text-base font-bold text-primary tracking-tight">
-                        {{ getShipmentStatus(shipment.status).label }}
-                    </span>
+                <div class="inline-flex items-center gap-1.5 text-sm md:text-base font-bold text-[#853953] tracking-tight">
+                    <component :is="statusMeta.icon" class="size-4 md:size-4.5 shrink-0" />
+                    <span>{{ getShipmentStatus(shipment.status).label }}</span>
                 </div>
             </div>
         </div>
